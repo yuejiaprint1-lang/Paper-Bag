@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>岳佳印刷｜紙提袋刀模工房</title>
+<style>
+/* 版面：左參數；右刀模＋3D；下接套圖；最下方拼版估算 */
+:root{--bg:#eceae4;--surface:#fbfaf7;--surface2:#f1efe8;--ink:#191919;--muted:#66635b;--line:#d8d4c9;--accent:#f2c200;--accent-ink:#191919;--warn-bg:#fff0c2;--warn-ink:#6d4800;--stage:#d6cfc0;
+--sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121210;--surface:#1c1c1a;--surface2:#262623;--ink:#f2f0e9;--muted:#aaa69b;--line:#3b3a33;--warn-bg:#3a2f10;--warn-ink:#ffd968;--stage:#34322c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121210;--surface:#1c1c1a;--surface2:#262623;--ink:#f2f0e9;--muted:#aaa69b;--line:#3b3a33;--warn-bg:#3a2f10;--warn-ink:#ffd968;--stage:#34322c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.wrap{max-width:1560px;margin:0 auto;padding-block:16px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0 0 2px;font-weight:900}h1 i{font-style:normal;background:linear-gradient(transparent 64%,var(--accent) 64%)}
+header p{margin:0 0 14px;color:var(--muted)}
+h2{font-size:15px;margin:0;font-weight:800}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+aside{padding:14px;display:flex;flex-direction:column;gap:12px}
+.group{font-size:12px;color:var(--muted);font-weight:700}
+.sec{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 11px;font-weight:700;font-size:13px;min-height:34px}
+button:hover,.btn:hover{border-color:var(--ink)}
+button[aria-pressed="true"],.primary{background:var(--accent);border-color:var(--ink);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.field{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;min-width:0}
+input[type=number],select{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 8px;min-height:36px}
+input[type=number]{font-family:var(--mono);font-size:15px}
+.big input[type=number]{font-size:20px;font-weight:700;border-color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:2px}
+input[type=range]{accent-color:#c79a00;min-width:0;width:100%}
+.check{display:flex;gap:6px;align-items:center;font-size:13px}
+main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.head h2{margin-right:auto}
+.stage{display:flex;flex-direction:column;overflow:hidden}
+#die{height:min(64vh,600px);min-height:360px;background:#fff}
+#die svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view3d{position:relative;height:min(64vh,600px);min-height:360px;background:var(--stage)}
+#view3d canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#no3d{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}
+.foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.key i{display:inline-block;width:22px;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-weight:600;white-space:pre-line}
+.pad{padding:12px}
+.faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.face{border:1px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.face b{font-size:13px}.face small{color:var(--muted);font-weight:400;display:block}
+.thumb{height:110px;display:grid;place-items:center;background:var(--surface2);border-radius:8px;overflow:hidden}
+.thumb img{width:100%;height:110px;object-fit:contain}
+.file{position:relative;display:inline-flex;align-items:center}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--accent)}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.specs>div{padding:12px;min-width:0}.specs span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.specs b{font-family:var(--mono);font-size:15px}
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.paper{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.paper .num{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.paper .num small{font-size:14px;font-weight:700;margin-left:6px}
+.paper svg{width:100%;height:240px;display:block}
+.paper p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.size{display:flex;gap:5px;align-items:center}.size input{width:82px!important}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 10px;align-items:end;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;z-index:20;max-width:90vw}
+@media (max-width:1200px){.stages{grid-template-columns:1fr}}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.papers{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}}
+</style>
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+<div class="wrap">
+<header><h1>岳佳印刷｜紙提袋刀模工房<i></i></h1><p>輸入公分數，刀模線、3D 提袋和拼版模數一起更新。</p></header>
+<div class="layout">
+<aside class="card">
+  <div class="group">成品尺寸（公分）</div>
+  <div class="big">
+    <label class="field"><span>寬 W</span><input id="W" type="number" step="0.5" min="5" max="80" value="26"></label>
+    <label class="field"><span>側寬 D</span><input id="D" type="number" step="0.5" min="3" max="40" value="10"></label>
+    <label class="field"><span>高 H</span><input id="H" type="number" step="0.5" min="8" max="80" value="33"></label>
+  </div>
+  <div class="row" id="presets" aria-label="常用尺寸"></div>
+  <div class="sec">
+    <div class="group">結構</div>
+    <div class="fields">
+      <label class="field"><span>袋口反摺</span><input id="T" type="number" step="0.5" min="2" max="10" value="4"></label>
+      <label class="field"><span>底部折份</span><input id="B" type="number" step="0.5" min="2" max="30" value="7"></label>
+      <label class="field"><span>糊邊</span><input id="G" type="number" step="0.1" min="1" max="4" value="2"></label>
+      <label class="field"><span>出血</span><input id="bleed" type="number" step="0.1" min="0" max="1" value="0.3"></label>
+    </div>
+    <label class="check"><input id="autoB" type="checkbox" checked>底部折份自動（側寬÷2＋2）</label>
+    <label class="check"><input id="foldline" type="checkbox" checked>加折袋橫線</label>
+    <label class="field"><span>成型方式</span><select id="pieces"><option value="1">一片式（一模一個袋）</option><option value="2">兩片式對接（大袋用，兩模一個袋）</option></select></label>
+  </div>
+  <div class="sec">
+    <div class="group">提把</div>
+    <label class="field"><span>種類</span><select id="handle"><option value="cotton">棉繩（打孔穿繩）</option><option value="twist">紙繩紙把（袋口內貼）</option><option value="flat">扁紙把（袋口內貼）</option><option value="none">不加提把</option></select></label>
+    <div class="fields">
+      <label class="field"><span>提把間距</span><input id="span" type="number" step="0.5" min="3" max="50" value="10"></label>
+      <label class="field"><span>露出高度</span><input id="drop" type="number" step="0.5" min="3" max="40" value="11"></label>
+      <label class="field"><span>孔距袋口</span><input id="hd" type="number" step="0.1" min="1" max="8" value="2.5"></label>
+      <label class="field"><span>孔徑</span><input id="hr" type="number" step="0.1" min="0.3" max="1.2" value="0.5"></label>
+    </div>
+    <div class="row"><label class="check">袋身色<input id="cBag" type="color" value="#f4f1e8"></label><label class="check">提把色<input id="cHandle" type="color" value="#26344f"></label></div>
+  </div>
+</aside>
+<main>
+  <div class="warn" id="warn" role="alert" hidden></div>
+  <div class="stages">
+    <section class="card stage">
+      <div class="head"><h2>刀模展開圖</h2><button id="piece" hidden>看第 2 片</button><button id="tDims" aria-pressed="true">尺寸</button><button id="tArt" aria-pressed="true">圖稿</button><button id="zfit">全圖</button></div>
+      <div id="die"></div>
+      <div class="foot"><span class="key"><i style="border-color:var(--ink)"></i>裁切</span><span class="key"><i style="border-color:#2f9e44;border-top-style:dashed"></i>壓線</span><span class="key"><i style="border-color:#d6007f;border-top-style:dashed"></i>出血</span><span>灰底＝上膠</span><span>可拖曳、滾輪縮放</span></div>
+    </section>
+    <section class="card stage">
+      <div class="head"><h2>3D 預覽</h2><button id="spin" aria-pressed="false">旋轉展示</button><button id="vReset">重置視角</button></div>
+      <div id="view3d"><div id="no3d" hidden>3D 元件載入失敗，請重新整理頁面。</div></div>
+      <div class="foot"><span>拖曳旋轉，滾輪或雙指縮放</span></div>
+    </section>
+  </div>
+  <section class="card">
+    <div class="specs">
+      <div><span>刀模展開（不含出血）</span><b id="sFlat"></b></div>
+      <div><span>含出血</span><b id="sBleed"></b></div>
+      <div><span id="sHandleK">棉繩每條裁切約</span><b id="sHandle"></b></div>
+      <div><span>底卡／袋口卡參考</span><b id="sCard"></b></div>
+    </div>
+    <div class="row pad" style="border-top:1px solid var(--line)"><button class="primary" id="dlPdf">下載 PDF（1:1）</button><button id="dlSvg">SVG</button><button id="dlDxf">DXF</button><button id="dlPng">3D 圖片</button><button id="copy">複製詢價規格</button></div>
+  </section>
+</main>
+</div>
+
+<section class="card pad" style="margin-top:14px">
+  <div class="row" style="margin-bottom:10px"><h2 style="margin-right:auto">上傳圖片套版</h2>
+    <label class="check">填滿方式 <select id="fit" style="width:auto"><option value="cover">鋪滿（多的裁掉）</option><option value="contain">完整置入</option></select></label></div>
+  <div class="faces" id="faces"></div>
+  <p class="note" style="margin-top:10px">背面沒上傳時沿用正面，左側沒上傳時沿用右側。「整張展開稿」的比例請照「含出血」尺寸製作，會優先於單面圖。圖片只在你的瀏覽器裡處理，重新開啟頁面要再選一次。</p>
+</section>
+
+<section class="card pad" style="margin-top:14px">
+  <h2 style="margin-bottom:10px">拼版估算：一張紙幾模</h2>
+  <div class="opts">
+    <label class="field"><span>咬口（一長邊）cm</span><input id="grip" type="number" step="0.1" min="0" max="3" value="1"></label>
+    <label class="field"><span>其他三邊留白 cm</span><input id="edge" type="number" step="0.1" min="0" max="3" value="0.5"></label>
+    <label class="field"><span>模與模間距 cm</span><input id="gap" type="number" step="0.1" min="0" max="3" value="0"></label>
+    <label class="field"><span>訂購數量（個）</span><input id="qty" type="number" step="100" min="1" value="1000"></label>
+    <label class="field"><span>放損 %</span><input id="waste" type="number" step="1" min="0" max="50" value="8"></label>
+    <label class="check"><input id="rotate" type="checkbox" checked>允許轉向混排</label>
+  </div>
+  <div class="papers" id="papers"></div>
+  <p class="note" style="margin-top:10px">模數以含出血的外框矩形計算，交錯套刀有時可以更多。原紙尺寸可直接改，會記在這台瀏覽器。大版菊的尺寸各紙行叫法不一，預設 68.6 × 99.1（27×39 吋）只是暫定值，請改成你實際叫紙的尺寸。紙絲方向與印刷機最大版面請另外確認。</p>
+</section>
+<p class="note" style="margin-top:12px">底部折份、糊邊、孔位採常見做法，量產前請先打樣試摺試提。</p>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const NUM=['W','D','H','T','B','G','bleed','span','drop','hd','hr','grip','edge','gap','qty','waste'];
+const OTHER=['handle','pieces','cBag','cHandle','fit'];
+const CHECK=['autoB','foldline','rotate'];
+const PAPERS=[{n:'全紙（全開）',w:78.7,h:109.2},{n:'菊全',w:63.5,h:88.9},{n:'大版菊',w:68.6,h:99.1}];
+const KEY='yj-bag-v1';
+let P={},curPiece=0,showDims=true,showArt=true;
+const f=n=>String(Math.round(n*100)/100);
+
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;
+  NUM.concat(OTHER).forEach(k=>{if(s[k]!=null)$(k).value=s[k]});CHECK.forEach(k=>{if(k in s)$(k).checked=!!s[k]});
+  (s.papers||[]).forEach((p,i)=>{if(PAPERS[i]&&p.w>0&&p.h>0){PAPERS[i].w=p.w;PAPERS[i].h=p.h}})}catch(e){}}
+function save(){try{const s={papers:PAPERS};NUM.concat(OTHER).forEach(k=>s[k]=$(k).value);CHECK.forEach(k=>s[k]=$(k).checked);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function read(){
+  if($('autoB').checked)$('B').value=f(+$('D').value/2+2);
+  $('B').disabled=$('autoB').checked;
+  NUM.forEach(k=>{const el=$(k);let v=parseFloat(el.value);const lo=el.min===''?-1e9:+el.min,hi=el.max===''?1e9:+el.max;
+    if(!isFinite(v))v=parseFloat(el.defaultValue);P[k]=Math.min(hi,Math.max(lo,v))});
+  OTHER.forEach(k=>P[k]=$(k).value);CHECK.forEach(k=>P[k]=$(k).checked);P.pieces=+P.pieces;
+}
+
+/* ---------- 刀模幾何（單位 cm，原點左上） ---------- */
+function panels(piece){
+  const {W,D,G}=P;const names=P.pieces===1?['front','right','back','left']:(piece?['back','left']:['front','right']);
+  let x=G;return names.map(n=>{const w=(n==='front'||n==='back')?W:D;const o={n,x,w};x+=w;return o});
+}
+const NAME={front:'正面',right:'右側',back:'背面',left:'左側'};
+function geometry(piece){
+  const {W,D,H,T,B,G,span,hd,hr,handle}=P;const ps=panels(piece);
+  const X=ps[ps.length-1].x+ps[ps.length-1].w,Y=T+H+B,yb=T+H,ch=Math.min(.8,G*.4);
+  const cut=[],crease=[],holes=[],glue=[],patch=[];
+  const outline=[[G,0],[X,0],[X,Y],[G,Y],[0,Y-ch],[0,ch]];
+  outline.forEach((p,i)=>{const q=outline[(i+1)%outline.length];cut.push([p[0],p[1],q[0],q[1]])});
+  ps.forEach(p=>crease.push([p.x,0,p.x,Y]));
+  crease.push([G,T,X,T],[G,yb,X,yb]);
+  ps.forEach(p=>{const x0=p.x,x1=p.x+p.w,m=x0+p.w/2;
+    if(p.n==='right'||p.n==='left'){
+      const h=D/2,jy=yb-h;
+      crease.push([m,0,m,jy],[x0,yb,m,jy],[x1,yb,m,jy]);
+      const k=Math.min(h,B);
+      crease.push([x0,yb,x0+k,yb+k],[x1,yb,x1-k,yb+k]);
+      if(B>h)crease.push([m,yb+h,m,Y]);
+    }else{
+      const k=Math.min(B,p.w/2);
+      crease.push([x0,yb,x0+k,yb+k],[x1,yb,x1-k,yb+k]);
+      if(P.foldline&&D/2<H)crease.push([x0,yb-D/2,x1,yb-D/2]);
+      if(handle==='cotton')[-1,1].forEach(s=>{const cx=m+s*span/2;holes.push([cx,T+hd,hr/2]);if(hd<T-hr/2)holes.push([cx,T-hd,hr/2])});
+      else if(handle!=='none'){const pw=Math.min(span+4,p.w-.6),ph=Math.min(3.5,T-.3);patch.push([m-pw/2,T-ph,pw,ph])}
+    }
+  });
+  glue.push([[0,ch],[G,0],[G,Y],[0,Y-ch]]);
+  return{ps,X,Y,yb,cut,crease,holes,glue,patch};
+}
+
+/* ---------- 圖稿 ---------- */
+const FACES=[['front','正面'],['right','右側'],['back','背面'],['left','左側'],['full','整張展開稿']];
+const art={},zoom={front:1,right:1,back:1,left:1};
+let faceCache={};
+function place(ctx,img,x,y,w,h,z){
+  const s=(P.fit==='cover'?Math.max:Math.min)(w/img.width,h/img.height)*z;
+  const dw=img.width*s,dh=img.height*s;
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+}
+function faceCanvas(n){
+  const {W,D,H,T,G,bleed}=P,w=(n==='front'||n==='back')?W:D;
+  const k=Math.min(1024/w,1024/H,60);const c=document.createElement('canvas');c.width=Math.max(8,Math.round(w*k));c.height=Math.max(8,Math.round(H*k));
+  const g=c.getContext('2d');g.fillStyle=P.cBag;g.fillRect(0,0,c.width,c.height);
+  if(art.full){
+    const off={front:G,right:G+W,back:G+W+D,left:G+2*W+D}[n];
+    const fw=(P.pieces===1?G+2*W+2*D:G+2*(W+D))+2*bleed,fh=T+H+P.B+2*bleed;
+    g.drawImage(art.full,-(off+bleed)*k,-(T+bleed)*k,fw*k,fh*k);return c;
+  }
+  const src=art[n]?n:(n==='back'?'front':n==='left'?'right':n);
+  if(art[src])place(g,art[src],0,0,c.width,c.height,zoom[src]);
+  return c;
+}
+const anyArt=()=>FACES.some(([n])=>art[n]);
+function rebuildFaces(){faceCache={};['front','right','back','left'].forEach(n=>{const c=faceCanvas(n);faceCache[n]={c,url:anyArt()?c.toDataURL('image/jpeg',.85):null}})}
+
+/* ---------- 展開圖 ---------- */
+let view=null,svgEl=null;
+function dieSVG(){
+  const g=geometry(curPiece),{X,Y,yb}=g,{T,H,B,G,bleed}=P;
+  const pad=Math.max(X,Y)*.09+bleed,fs=Math.max(X,Y)/48;
+  const ln=(a,c,d)=>a.map(l=>`<line x1="${f(l[0])}" y1="${f(l[1])}" x2="${f(l[2])}" y2="${f(l[3])}" stroke="${c}" stroke-width="1.3" ${d?'stroke-dasharray="6 3"':''} vector-effect="non-scaling-stroke"/>`).join('');
+  let s=`<rect x="0" y="0" width="${f(X)}" height="${f(Y)}" fill="${P.cBag}"/>`;
+  if(showArt&&anyArt()){
+    if(art.full){const fw=(P.pieces===1?G+2*P.W+2*P.D:G+2*(P.W+P.D))+2*bleed,off=curPiece?P.W+P.D:0;
+      s+=`<svg x="${-bleed}" y="${-bleed}" width="${f(X+2*bleed)}" height="${f(Y+2*bleed)}" viewBox="${f(off)} 0 ${f(X+2*bleed)} ${f(Y+2*bleed)}"><image href="${art.full.src}" x="0" y="0" width="${f(fw)}" height="${f(Y+2*bleed)}" preserveAspectRatio="none"/></svg>`;}
+    else g.ps.forEach(p=>s+=`<image href="${faceCache[p.n].url}" x="${f(p.x)}" y="${T}" width="${f(p.w)}" height="${H}" preserveAspectRatio="none"/>`);
+  }
+  g.glue.forEach(q=>s+=`<polygon points="${q.map(p=>p.join(',')).join(' ')}" fill="#9a9a9a" opacity=".45"/>`);
+  g.patch.forEach(r=>s+=`<rect x="${f(r[0])}" y="${f(r[1])}" width="${f(r[2])}" height="${f(r[3])}" fill="#9a9a9a" fill-opacity=".4" stroke="#666" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><text x="${f(r[0]+r[2]/2)}" y="${f(r[1]+r[3]/2+fs*.3)}" font-size="${f(fs*.8)}" text-anchor="middle" fill="#222">紙把貼合位</text>`);
+  s+=`<rect x="${-bleed}" y="${-bleed}" width="${f(X+2*bleed)}" height="${f(Y+2*bleed)}" fill="none" stroke="#d6007f" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
+  s+=ln(g.crease,'#2f9e44',true)+ln(g.cut,'#111');
+  g.holes.forEach(h=>s+=`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(h[2])}" fill="#fff" stroke="#111" vector-effect="non-scaling-stroke"/>`);
+  if(showDims){
+    const t=(x,y,v,rot)=>`<text x="${f(x)}" y="${f(y)}" font-size="${f(fs)}" text-anchor="middle" fill="#333" ${rot?`transform="rotate(-90 ${f(x)} ${f(y)})"`:''}>${v}</text>`;
+    const tick=(x1,y1,x2,y2)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#888" vector-effect="non-scaling-stroke"/>`;
+    const dy=-bleed-fs*.8;
+    [{x:0,w:G,n:''},...g.ps].forEach(p=>{s+=tick(p.x,dy,p.x+p.w,dy)+tick(p.x,dy-fs*.4,p.x,dy+fs*.4)+tick(p.x+p.w,dy-fs*.4,p.x+p.w,dy+fs*.4)+t(p.x+p.w/2,dy-fs*.5,p.n?`${NAME[p.n]} ${f(p.w)}`:f(G))});
+    s+=t(X/2,Y+bleed+fs*2.2,`展開寬 ${f(X)} cm`);
+    const dx=X+bleed+fs*.8;
+    [[0,T,'反摺'],[T,yb,'高'],[yb,Y,'底']].forEach(([a,b,n])=>{s+=tick(dx,a,dx,b)+tick(dx-fs*.4,a,dx+fs*.4,a)+tick(dx-fs*.4,b,dx+fs*.4,b)+t(dx+fs*1.1,(a+b)/2,`${n} ${f(b-a)}`,true)});
+    s+=t(-bleed-fs*1.2,Y/2,`展開高 ${f(Y)} cm`,true);
+  }
+  return{s,box:[-pad,-pad,X+2*pad,Y+2*pad]};
+}
+function drawDie(keep){
+  const d=dieSVG();if(!keep||!view)view=d.box.slice();
+  $('die').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view.join(' ')}" role="img" aria-label="紙提袋刀模展開圖">${d.s}</svg>`;
+  svgEl=$('die').firstChild;
+}
+function setView(){if(svgEl)svgEl.setAttribute('viewBox',view.join(' '))}
+function zoomDie(k,cx,cy){const r=svgEl.getBoundingClientRect(),s=Math.max(view[2]/r.width,view[3]/r.height);
+  const px=view[0]+view[2]/2+(cx-r.left-r.width/2)*s,py=view[1]+view[3]/2+(cy-r.top-r.height/2)*s;
+  view=[px-(px-view[0])*k,py-(py-view[1])*k,view[2]*k,view[3]*k];setView()}
+(()=>{const el=$('die');let last=null;
+  el.addEventListener('wheel',e=>{e.preventDefault();zoomDie(e.deltaY>0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
+  el.addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!last)return;const r=svgEl.getBoundingClientRect(),s=Math.max(view[2]/r.width,view[3]/r.height);view[0]-=(e.clientX-last[0])*s;view[1]-=(e.clientY-last[1])*s;last=[e.clientX,e.clientY];setView()});
+  el.addEventListener('pointerup',()=>last=null);el.addEventListener('pointercancel',()=>last=null);
+})();
+
+/* ---------- 3D ---------- */
+let R=null,scene,cam,bag=null,yaw=.6,pitch=.28,dist=1,spinning=false;
+function init3d(){
+  if(!window.THREE){$('no3d').hidden=false;return}
+  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){$('no3d').hidden=false;$('no3d').textContent='這個瀏覽器無法顯示 3D，刀模和拼版仍可使用。';return}
+  R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const cv=R.domElement;cv.tabIndex=0;cv.setAttribute('aria-label','3D 提袋預覽，拖曳或方向鍵旋轉');$('view3d').appendChild(cv);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,1,3000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a8478,.82));
+  const d=new THREE.DirectionalLight(0xffffff,.32);d.position.set(40,80,60);scene.add(d);
+  const pts=new Map();let pinch=0;
+  cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+    if(pts.size===1){yaw-=(e.clientX-p[0])*.01;pitch=Math.max(-.3,Math.min(1.4,pitch+(e.clientY-p[1])*.008))}
+    pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const [a,b]=[...pts.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)dist=Math.max(.4,Math.min(2.5,dist*pinch/n));pinch=n}
+    render()});
+  const up=e=>{pts.delete(e.pointerId);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(.4,Math.min(2.5,dist*(e.deltaY>0?1.1:1/1.1)));render()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!k)return;e.preventDefault();yaw+=k[0];pitch+=k[1];render()});
+  new ResizeObserver(()=>{const b=$('view3d');R.setSize(b.clientWidth,b.clientHeight,false);cam.aspect=b.clientWidth/b.clientHeight;cam.updateProjectionMatrix();render()}).observe($('view3d'));
+}
+const col=h=>new THREE.Color(h).convertSRGBToLinear();
+function mesh(tris,mat){const pos=[],uv=[];tris.forEach(v=>{pos.push(v[0],v[1],v[2]);uv.push(v[3],v[4])});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();return new THREE.Mesh(g,mat)}
+function build3d(){
+  if(!R)return;
+  if(bag){scene.remove(bag);bag.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}
+  bag=new THREE.Group();
+  const {W,D,H,handle,span,drop,hd,hr}=P,w=W/2,d=D/2,ind=Math.min(D*.14,W*.06),j=Math.min(D/2,H*.6);
+  const inner=()=>new THREE.MeshLambertMaterial({color:col(P.cBag).multiplyScalar(.72),side:THREE.BackSide});
+  const outer=n=>{const t=new THREE.CanvasTexture(faceCache[n].c);t.encoding=THREE.sRGBEncoding;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.anisotropy=R.capabilities.getMaxAnisotropy();return new THREE.MeshLambertMaterial({map:t})};
+  const add=(n,tris)=>{bag.add(mesh(tris,outer(n)));bag.add(mesh(tris,inner()))};
+  const quad=(a,b,c,e)=>[a,b,c,a,c,e];
+  add('front',quad([-w,0,d,0,0],[w,0,d,1,0],[w,H,d,1,1],[-w,H,d,0,1]));
+  add('back',quad([w,0,-d,0,0],[-w,0,-d,1,0],[-w,H,-d,1,1],[w,H,-d,0,1]));
+  [['right',1],['left',-1]].forEach(([n,s])=>{const x=s*w,xi=s*(w-ind),v=j/H;
+    const A=[x,0,s*d,0,0],Bk=[x,0,-s*d,1,0],J=[xi,j,0,.5,v],Tm=[xi,H,0,.5,1],At=[x,H,s*d,0,1],Bt=[x,H,-s*d,1,1];
+    add(n,[A,Bk,J,...quad(A,J,Tm,At),...quad(J,Bk,Bt,Tm)])});
+  const bottom=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshLambertMaterial({color:col(P.cBag).multiplyScalar(.8),side:THREE.DoubleSide}));
+  bottom.rotation.x=-Math.PI/2;bottom.position.y=.02;bag.add(bottom);
+  const edges=[[[-w,H,d],[w,H,d],[w-ind,H,0],[w,H,-d],[-w,H,-d],[-w+ind,H,0],[-w,H,d]],[[-w,0,d],[-w,H,d]],[[w,0,d],[w,H,d]],[[w,0,-d],[w,H,-d]],[[-w,0,-d],[-w,H,-d]],[[-w,0,d],[w,0,d]]];
+  const lm=new THREE.LineBasicMaterial({color:col('#4a453c'),transparent:true,opacity:.45});
+  edges.forEach(e=>bag.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(e.map(p=>new THREE.Vector3(...p))),lm)));
+  if(handle!=='none'){
+    const hm=new THREE.MeshLambertMaterial({color:col(P.cHandle),side:THREE.DoubleSide});
+    [1,-1].forEach(s=>{
+      const a=span/2,cot=handle==='cotton',z=s*(cot?d+.25:d-.25),y0=cot?H-hd:H-2,top=H+drop;
+      const V=(x,y,zz=z)=>new THREE.Vector3(x,y,zz);
+      const pts=cot?[V(-a,y0,s*(d-.1)),V(-a,y0+.3),V(-a,H,s*(d+.35)),V(-a*.92,H+drop*.6),V(-a*.5,top*1-drop*.08),V(0,top),V(a*.5,top-drop*.08),V(a*.92,H+drop*.6),V(a,H,s*(d+.35)),V(a,y0+.3),V(a,y0,s*(d-.1))]
+        :[V(-a,y0),V(-a,H),V(-a*.95,H+drop*.6),V(-a*.6,top-drop*.08),V(0,top),V(a*.6,top-drop*.08),V(a*.95,H+drop*.6),V(a,H),V(a,y0)];
+      const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+      if(handle==='flat'){
+        const n=80,tri=[],hw=.55,side=[];
+        for(let i=0;i<=n;i++){const p=curve.getPoint(i/n),t=curve.getTangent(i/n),nx=-t.y,ny=t.x,l=Math.hypot(nx,ny)||1;side.push([[p.x+nx/l*hw,p.y+ny/l*hw,p.z,0,0],[p.x-nx/l*hw,p.y-ny/l*hw,p.z,1,0]])}
+        for(let i=0;i<n;i++){const [p,q]=side[i],[r,t]=side[i+1];tri.push(p,q,t,p,t,r)}
+        bag.add(mesh(tri,hm));
+      }else{
+        const rad=cot?Math.max(.22,hr*.55):.3;
+        bag.add(new THREE.Mesh(new THREE.TubeGeometry(curve,120,rad,10),hm));
+        if(cot)[-a,a].forEach(x=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(hr*.75,.1,8,20),new THREE.MeshLambertMaterial({color:col('#8d8779')}));ring.position.set(x,y0,s*(d+.06));bag.add(ring)});
+        else for(let i=1;i<90;i++){const t=i/90,ring=new THREE.Mesh(new THREE.TorusGeometry(rad,.045,6,12),hm);ring.position.copy(curve.getPoint(t));ring.lookAt(ring.position.clone().add(curve.getTangent(t)));ring.rotateY(.6);bag.add(ring)}
+      }
+    });
+  }
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.14,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2;sh.scale.set(W*.68,D*.95,1);sh.position.y=-.1;bag.add(sh);
+  scene.add(bag);render();
+}
+function render(){
+  if(!R||!bag)return;
+  const total=P.H+(P.handle==='none'?0:P.drop),cy=total/2,rad=Math.hypot(P.W,total,P.D)/2;
+  const tanV=Math.tan(cam.fov*Math.PI/360),r=rad/Math.sin(Math.atan(tanV*Math.min(1,cam.aspect||1)))*1.02*dist;
+  cam.position.set(r*Math.cos(pitch)*Math.sin(yaw),cy+r*Math.sin(pitch),r*Math.cos(pitch)*Math.cos(yaw));cam.lookAt(0,cy,0);
+  R.render(scene,cam);
+}
+let prevT=0;
+function tick(t){if(!spinning)return;yaw+=Math.min(50,t-prevT)*.0006;prevT=t;render();requestAnimationFrame(tick)}
+
+/* ---------- 拼版 ---------- */
+function impose(uw,uh,iw,ih,gap,rot){
+  const grid=(x,y,w,h,a,b,r)=>{const out=[],nx=Math.floor((w+gap)/(a+gap)+1e-9),ny=Math.floor((h+gap)/(b+gap)+1e-9);
+    for(let i=0;i<nx;i++)for(let k=0;k<ny;k++)out.push([x+i*(a+gap),y+k*(b+gap),a,b,r]);return out};
+  let best=grid(0,0,uw,uh,iw,ih,false);
+  if(!rot)return best;
+  const O=[[iw,ih,false],[ih,iw,true]];
+  const take=c=>{if(c.length>best.length)best=c};
+  O.forEach(([a,b,r],i)=>{const [c,d,r2]=O[1-i];
+    take(grid(0,0,uw,uh,a,b,r));
+    for(let k=1;k*(a+gap)<=uw+gap+1e-9;k++){const used=k*(a+gap);take(grid(0,0,used-gap,uh,a,b,r).concat(grid(used,0,uw-used,uh,c,d,r2)))}
+    for(let k=1;k*(b+gap)<=uh+gap+1e-9;k++){const used=k*(b+gap);take(grid(0,0,uw,used-gap,a,b,r).concat(grid(0,used,uw,uh-used,c,d,r2)))}
+  });
+  return best;
+}
+function layoutFor(p){
+  const g=geometry(0),iw=g.X+2*P.bleed,ih=g.Y+2*P.bleed;
+  const L=Math.max(p.w,p.h),S=Math.min(p.w,p.h);
+  const uw=L-2*P.edge,uh=S-P.edge-P.grip;
+  return{iw,ih,L,S,cells:impose(uw,uh,iw,ih,P.gap,P.rotate)};
+}
+function buildPapers(){
+  $('papers').innerHTML=PAPERS.map((p,i)=>`<div class="paper"><h2>${p.n}</h2>
+  <div class="size"><input type="number" step="0.1" min="20" max="200" id="pw${i}" value="${p.w}" aria-label="${p.n}寬 cm">×<input type="number" step="0.1" min="20" max="200" id="ph${i}" value="${p.h}" aria-label="${p.n}長 cm">cm</div>
+  <div class="num" id="pn${i}"></div><div id="ps${i}"></div><p id="pt${i}"></p></div>`).join('');
+  PAPERS.forEach((p,i)=>['w','h'].forEach(k=>$('p'+k+i).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=20&&v<=200){p[k]=v;drawPapers();save()}})));
+}
+function drawPapers(){
+  PAPERS.forEach((p,i)=>{
+    const l=layoutFor(p),n=l.cells.length,bags=n/P.pieces;
+    $('pn'+i).innerHTML=`${n}<small>模${P.pieces===2?`（${f(bags)} 個袋）`:''}</small>`;
+    $('ps'+i).innerHTML=`<svg viewBox="-1 -1 ${f(l.L+2)} ${f(l.S+2)}" role="img" aria-label="${p.n}拼版示意"><rect width="${l.L}" height="${l.S}" fill="#fff" stroke="#555" stroke-width=".4"/><rect x="0" y="${f(l.S-P.grip)}" width="${l.L}" height="${P.grip}" fill="#bbb"/>`+
+      l.cells.map((c,k)=>{const x=P.edge+c[0],y=P.edge+c[1];return `<rect x="${f(x)}" y="${f(y)}" width="${f(c[2])}" height="${f(c[3])}" fill="#f2c200" fill-opacity="${c[4]?.55:.85}" stroke="#222" stroke-width=".35"/><text x="${f(x+c[2]/2)}" y="${f(y+c[3]/2+2)}" text-anchor="middle" font-size="6" font-weight="700" fill="#191919">${k+1}</text>`}).join('')+`</svg>`;
+    if(!n){$('pt'+i).textContent=`排不下：單模 ${f(l.iw)} × ${f(l.ih)} cm。${P.pieces===1?'可改用兩片式，或換更大的紙。':'請換更大的紙或縮小尺寸。'}`;return}
+    const use=n*l.iw*l.ih/(p.w*p.h)*100,sheets=Math.ceil(P.qty*P.pieces/n*(1+P.waste/100));
+    $('pt'+i).innerHTML=`單模 ${f(l.iw)} × ${f(l.ih)} cm，紙張利用率 ${use.toFixed(0)}%<br>${P.qty.toLocaleString()} 個含放損約需 <b>${sheets.toLocaleString()}</b> 張（${(sheets/500).toFixed(2)} 令）`;
+  });
+}
+
+/* ---------- 匯出 ---------- */
+const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3500)};
+const fileName=ext=>`岳佳提袋_${f(P.W)}x${f(P.D)}x${f(P.H)}${P.pieces===2?'_第'+(curPiece+1)+'片':''}.${ext}`;
+let dl=null;
+(async()=>{try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){dl=null}})();
+async function offer(filename,data){
+  if(!dl){const blob=data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+  try{await dl.save({filename,data})}catch(e){toast('沒有下載成功：'+(e&&e.code==='declined'?'已取消。':'請再試一次。'))}
+}
+function svgFile(){
+  const g=geometry(curPiece),m=P.bleed+1,w=g.X+2*m,h=g.Y+2*m;
+  const L=(a,c,extra)=>`<g stroke="${c}" stroke-width="0.025" fill="none" ${extra||''}>`+a.map(l=>`<line x1="${f(l[0])}" y1="${f(l[1])}" x2="${f(l[2])}" y2="${f(l[3])}"/>`).join('')+`</g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${f(w*10)}mm" height="${f(h*10)}mm" viewBox="${-m} ${-m} ${f(w)} ${f(h)}">`+
+  `<g id="CUT">${L(g.cut,'#000000')}${g.holes.map(c=>`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(c[2])}" fill="none" stroke="#000000" stroke-width="0.025"/>`).join('')}</g>`+
+  `<g id="CREASE">${L(g.crease,'#00a040','stroke-dasharray="0.3 0.2"')}</g>`+
+  `<g id="BLEED"><rect x="${-P.bleed}" y="${-P.bleed}" width="${f(g.X+2*P.bleed)}" height="${f(g.Y+2*P.bleed)}" fill="none" stroke="#e6007e" stroke-width="0.02"/></g></svg>`;
+}
+function pdfFile(){
+  const g=geometry(curPiece),m=P.bleed+1,K=72/2.54,w=(g.X+2*m)*K,h=(g.Y+2*m)*K;
+  const x=v=>((v+m)*K).toFixed(3),y=v=>(h-(v+m)*K).toFixed(3);
+  let s='0.5 w\n0 0 0 1 K\n';g.cut.forEach(l=>s+=`${x(l[0])} ${y(l[1])} m ${x(l[2])} ${y(l[3])} l S\n`);
+  g.holes.forEach(([cx,cy,r])=>{const k=r*.5523;s+=`${x(cx+r)} ${y(cy)} m ${x(cx+r)} ${y(cy+k)} ${x(cx+k)} ${y(cy+r)} ${x(cx)} ${y(cy+r)} c ${x(cx-k)} ${y(cy+r)} ${x(cx-r)} ${y(cy+k)} ${x(cx-r)} ${y(cy)} c ${x(cx-r)} ${y(cy-k)} ${x(cx-k)} ${y(cy-r)} ${x(cx)} ${y(cy-r)} c ${x(cx+k)} ${y(cy-r)} ${x(cx+r)} ${y(cy-k)} ${x(cx+r)} ${y(cy)} c S\n`});
+  s+='1 0 1 0 K\n[6 3] 0 d\n';g.crease.forEach(l=>s+=`${x(l[0])} ${y(l[1])} m ${x(l[2])} ${y(l[3])} l S\n`);
+  s+=`0 1 0 0 K\n[3 3] 0 d\n${x(-P.bleed)} ${y(g.Y+P.bleed)} ${((g.X+2*P.bleed)*K).toFixed(3)} ${((g.Y+2*P.bleed)*K).toFixed(3)} re S\n`;
+  const obj=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w.toFixed(3)} ${h.toFixed(3)}]/Contents 4 0 R/Resources<<>>>>`,`<</Length ${s.length}>>\nstream\n${s}endstream`];
+  let out='%PDF-1.4\n';const off=[];obj.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xr=out.length;out+=`xref\n0 ${obj.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${obj.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+  return out;
+}
+function dxfFile(){
+  const g=geometry(curPiece),a=['0','SECTION','2','ENTITIES'];const mm=v=>(v*10).toFixed(3);
+  const line=(l,layer,c)=>a.push('0','LINE','8',layer,'62',c,'10',mm(l[0]),'20',mm(g.Y-l[1]),'11',mm(l[2]),'21',mm(g.Y-l[3]));
+  g.cut.forEach(l=>line(l,'CUT','7'));g.crease.forEach(l=>line(l,'CREASE','3'));
+  g.holes.forEach(h=>a.push('0','CIRCLE','8','CUT','62','7','10',mm(h[0]),'20',mm(g.Y-h[1]),'40',mm(h[2])));
+  a.push('0','ENDSEC','0','EOF');return a.join('\r\n');
+}
+const HN={cotton:'棉繩（打孔）',twist:'紙繩紙把',flat:'扁紙把',none:'無'};
+function quote(){const g=geometry(0);return `【岳佳印刷｜紙提袋詢價規格】\n成品尺寸：寬 ${f(P.W)} × 側 ${f(P.D)} × 高 ${f(P.H)} cm\n結構：${P.pieces===1?'一片式':'兩片式對接'}，反摺 ${f(P.T)} cm，底折 ${f(P.B)} cm，糊邊 ${f(P.G)} cm\n刀模展開：${f(g.X)} × ${f(g.Y)} cm${P.pieces===2?'（每片）':''}，出血 ${f(P.bleed)} cm\n提把：${HN[P.handle]}\n數量：${P.qty} 個\n`+PAPERS.map(p=>`${p.n} ${p.w}×${p.h}：${layoutFor(p).cells.length} 模`).join('\n')}
+
+/* ---------- 更新 ---------- */
+function cordLength(){const a=P.span/2,rise=P.drop+(P.handle==='cotton'?P.hd:0);const arc=2*Math.hypot(rise*.75,a*.3)+Math.PI*(a*a+(rise*.3)**2)**.5*.9;return arc}
+function warnings(){
+  const w=[],{W,D,H,T,B,hd,hr,span,handle}=P;
+  if(B<D/2+1)w.push(`底部折份 ${f(B)} cm 偏少，建議至少 ${f(D/2+1.5)} cm，否則袋底黏合面不足。`);
+  if(B>D*.9+2)w.push('底部折份偏多，兩片底可能重疊過厚。');
+  if(D>W)w.push('側寬大於正面寬，請確認尺寸是否填反。');
+  if(D/2>=H*.6)w.push('高度相對側寬太矮，底部摺線會擠在一起。');
+  if(handle!=='none'&&span>W-4)w.push('提把間距太寬，建議不超過「寬 − 4 cm」。');
+  if(handle==='cotton'){if(hd>=T-hr/2)w.push('孔距袋口超過反摺深度，反摺紙打不到對位孔；請加深反摺或把孔上移。');else if(hd+hr>T)w.push('孔太靠近反摺紙邊緣，建議加深反摺。')}
+  if(handle==='twist'||handle==='flat'){if(T<3.5)w.push('紙把貼合需要反摺至少 3.5 cm。')}
+  const fits=PAPERS.some(p=>layoutFor(p).cells.length);
+  if(!fits)w.push(P.pieces===1?'一片式展開超過三種原紙，建議改用兩片式對接。':'展開超過三種原紙，請確認尺寸。');
+  return w;
+}
+function update(keepView){
+  read();if(P.pieces===1)curPiece=0;
+  $('piece').hidden=P.pieces===1;$('piece').textContent=curPiece?'看第 1 片':'看第 2 片';
+  rebuildFaces();drawDie(keepView);build3d();drawPapers();
+  const g=geometry(0);
+  $('sFlat').textContent=`${f(g.X)} × ${f(g.Y)} cm${P.pieces===2?' ×2片':''}`;
+  $('sBleed').textContent=`${f(g.X+2*P.bleed)} × ${f(g.Y+2*P.bleed)} cm`;
+  const len=cordLength();
+  $('sHandleK').textContent=P.handle==='cotton'?'棉繩每條裁切約（含打結）':'紙把弧長約';
+  $('sHandle').textContent=P.handle==='none'?'—':`${Math.round(len+(P.handle==='cotton'?5:0))} cm × 2`;
+  $('sCard').textContent=`${f(P.W-.5)}×${f(P.D-.5)}／${f(P.W-1)}×${f(P.T-.5)}`;
+  const w=warnings();$('warn').hidden=!w.length;$('warn').textContent=w.join('\n');
+  save();
+}
+
+/* ---------- 介面 ---------- */
+function buildFaceUI(){
+  $('faces').innerHTML=FACES.map(([n,l])=>`<div class="face"><b>${l}</b><div class="thumb" id="th_${n}"><small>尚未上傳</small></div>
+  <div class="row"><label class="btn file">選擇圖片<input type="file" id="up_${n}" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><button id="rm_${n}" hidden>移除</button></div>
+  ${n!=='full'?`<label class="field"><span>縮放</span><input type="range" id="z_${n}" min="20" max="250" value="100"></label>`:''}</div>`).join('');
+  FACES.forEach(([n])=>{
+    const set=(img)=>{art[n]=img;const th=$('th_'+n);th.textContent='';if(img){const t=new Image();t.src=img.src;t.alt='';th.appendChild(t)}else{const s=document.createElement('small');s.textContent='尚未上傳';th.appendChild(s)}$('rm_'+n).hidden=!img;update(true)};
+    $('up_'+n).addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+      const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
+        const k=Math.min(1,2000/Math.max(im.width||1000,im.height||1000)),c=document.createElement('canvas');c.width=Math.round((im.width||1000)*k);c.height=Math.round((im.height||1000)*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        const small=new Image();small.onload=()=>set(small);small.src=c.toDataURL('image/png')};
+        im.onerror=()=>toast('這個圖檔讀不出來，請改用 PNG 或 JPG。');im.src=fr.result};
+      fr.readAsDataURL(file)});
+    $('rm_'+n).addEventListener('click',()=>set(null));
+    if(n!=='full')$('z_'+n).addEventListener('input',e=>{zoom[n]=e.target.value/100;update(true)});
+  });
+}
+[['小 18×8×22',18,8,22,7],['中 26×10×33',26,10,33,10],['大 32×12×40',32,12,40,13],['橫式 40×12×30',40,12,30,15]].forEach(([l,w,d,h,s])=>{
+  const b=document.createElement('button');b.textContent=l;b.onclick=()=>{$('W').value=w;$('D').value=d;$('H').value=h;$('span').value=s;update()};$('presets').appendChild(b)});
+load();buildFaceUI();buildPapers();init3d();
+NUM.concat(OTHER,CHECK).forEach(k=>$(k).addEventListener(k==='handle'||k==='pieces'||CHECK.includes(k)?'change':'input',e=>{
+  if(e.target.type==='number'&&!isFinite(parseFloat(e.target.value)))return;
+  if(k==='handle'&&e.target.value==='cotton')$('cHandle').value='#26344f';
+  if(k==='handle'&&(e.target.value==='twist'||e.target.value==='flat'))$('cHandle').value='#a57c4c';
+  update(!['W','D','H','T','B','G','pieces','autoB','bleed'].includes(k))}));
+$('piece').onclick=()=>{curPiece=1-curPiece;update()};
+$('tDims').onclick=e=>{showDims=!showDims;e.target.setAttribute('aria-pressed',showDims);drawDie(true)};
+$('tArt').onclick=e=>{showArt=!showArt;e.target.setAttribute('aria-pressed',showArt);drawDie(true)};
+$('zfit').onclick=()=>drawDie(false);
+$('vReset').onclick=()=>{yaw=.6;pitch=.28;dist=1;render()};
+$('spin').onclick=e=>{spinning=!spinning;e.target.setAttribute('aria-pressed',spinning);if(spinning){prevT=performance.now();requestAnimationFrame(tick)}};
+$('dlPdf').onclick=()=>offer(fileName('pdf'),pdfFile());
+$('dlSvg').onclick=()=>offer(fileName('svg'),svgFile());
+$('dlDxf').onclick=()=>offer(fileName('dxf'),dxfFile());
+$('dlPng').onclick=()=>{if(!R){toast('目前沒有 3D 畫面可以存。');return}render();R.domElement.toBlob(b=>offer(fileName('png'),b))};
+$('copy').onclick=()=>{const q=quote();(navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>toast('詢價規格已複製')).catch(()=>toast('無法複製，請手動抄錄規格。'))};
+update();
+</script>
+</body>
+</html>
